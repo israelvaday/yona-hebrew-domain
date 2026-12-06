@@ -10,6 +10,7 @@ import urllib.request
 
 NEW = "https://yonalevi.com"
 OLD = "https://xn--6dbecbraadzn1ag6g4a.com"
+VERIFY = '<meta name="google-site-verification" content="hEtZlJhZtyw8QRVkMihw7-aWXq49dv8RiENbaHjXHRA">'
 UA = {"User-Agent": "Mozilla/5.0 (move-check)"}
 fails = []
 
@@ -89,6 +90,8 @@ for path in ["/", "/en/", "/projects/", "/en/projects/", "/no-such-page/"]:
     target = m.group(1) if m else ("(404 script)" if js else None)
     ok = js and (m is None or m.group(1) == NEW + path or path == "/no-such-page/")
     check(ok, f"old {path} -> {st} forwards to {target}")
+    if path != "/no-such-page/":  # Search Console's Change of Address needs the old property verified (~180 days)
+        check(VERIFY in body, f"old {path} keeps the Search Console tag hEtZ…")
 st, _, _, _ = get(OLD + "/gbp/cw-done-day.jpg")
 check(st == 200, f"old /gbp/cw-done-day.jpg -> {st}")
 

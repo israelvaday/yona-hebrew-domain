@@ -138,7 +138,9 @@ for jpg in sorted(gbp_dir.glob("*.jpg")):
             "The site itself lives in israelvaday/yona-ironworks. Built by tools/make_redirect_site.py from the old sitemap;",
             "`python -I -X utf8 tools/live_move_check.py` checks the new domain and this forwarding, live.",
             "Every page also carries the Hebrew-domain property's Google Search Console tag, so that property stays verified.",
-            "If the domain's DNS ever moves to a host that can send real 301s (Squarespace forwarding, Cloudflare),",
+            "Search Console's Change of Address (Hebrew property → yonalevi.com) started on 6.12.2026 and runs about 180 days:",
+            "keep this repository and that tag on every page until at least June 2027.",
+            "After that, if the domain's DNS ever moves to a host that can send real 301s (Squarespace forwarding, Cloudflare),",
             "this repository can go.",
             "",
         ]
