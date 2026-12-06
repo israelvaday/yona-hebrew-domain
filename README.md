@@ -10,5 +10,6 @@ every address on it keeps working after the site moved to **https://yonalevi.com
 
 The site itself lives in israelvaday/yona-ironworks. Built by tools/make_redirect_site.py from the old sitemap;
 `python -I -X utf8 tools/live_move_check.py` checks the new domain and this forwarding, live.
+Every page also carries the Hebrew-domain property's Google Search Console tag, so that property stays verified.
 If the domain's DNS ever moves to a host that can send real 301s (Squarespace forwarding, Cloudflare),
 this repository can go.
