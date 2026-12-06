@@ -8,6 +8,7 @@ every address on it keeps working after the site moved to **https://yonalevi.com
 - Any other path lands on 404.html, which forwards to the same path on yonalevi.com.
 - `gbp/` holds the photos that the Google Business Profile's posts load from the old address.
 
-The site itself lives in israelvaday/yona-ironworks. Built by make_redirect_site.py from the old sitemap.
+The site itself lives in israelvaday/yona-ironworks. Built by tools/make_redirect_site.py from the old sitemap;
+`python -I -X utf8 tools/live_move_check.py` checks the new domain and this forwarding, live.
 If the domain's DNS ever moves to a host that can send real 301s (Squarespace forwarding, Cloudflare),
 this repository can go.
